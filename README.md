@@ -103,6 +103,8 @@ Para a Camilli revisar pelo celular:
 3. Envie o link. No preview, rascunhos aparecem com faixa amarela "Rascunho — em revisão", marcadores `[CAMILLI: ...]` destacados e `noindex`.
 4. Para aprovar: preencher/remover todos os `[CAMILLI: ...]`, apagar a linha `draft: true` e fazer merge. Rode `npm run build && npm run check` antes do merge: a verificação acusa qualquer marcador `[CAMILLI:` que tenha sobrado em página publicada.
 
+Dá para publicar um artigo de cada vez: no site publicado, links para artigos ainda em rascunho viram texto simples (sem 404) e voltam a ser link quando o outro artigo for publicado. O material para imprimir de um artigo (ex.: checklist de 12 meses) é publicado automaticamente junto com ele.
+
 Localmente, `npm run dev` já mostra os rascunhos.
 
 ## Animações

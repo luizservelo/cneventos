@@ -162,7 +162,10 @@ expectContains('sitemap.xml', '/conteudos/glossario/');
 // Task 5 — materiais imprimíveis
 expectFile('conteudos/materiais/index.html');
 expectContains('conteudos/materiais/modelo-cronograma-casamento/index.html', 'Imprimir');
-if (MODE === 'prod') {
+const checklistArticleDraft = POSTS.find((p) => p.slug === 'checklist-casamento-12-meses')?.draft !== false;
+if (MODE === 'prod' && !checklistArticleDraft) {
+  expectFile('conteudos/materiais/checklist-casamento-12-meses/index.html');
+} else if (MODE === 'prod') {
   expectNoFile('conteudos/materiais/checklist-casamento-12-meses');
   expectNotContains('conteudos/materiais/index.html', 'checklist-casamento-12-meses');
 } else {
@@ -222,7 +225,6 @@ for (const slug of EXISTING) {
 for (const slug of NEW_DRAFTS) {
   const p = POSTS.find((x) => x.slug === slug);
   if (!p) { fail(`artigo novo ausente: ${slug}`); continue; }
-  if (!p.draft) fail(`artigo novo ${slug} deveria ser draft: true`);
   if (p.words < 1200) fail(`artigo novo ${slug} tem ${p.words} palavras (< 1200)`);
   if (!p.hasTldr || !p.hasFaq) fail(`artigo novo ${slug} sem tldr/faq`);
 }
@@ -233,6 +235,18 @@ if (MODE === 'prod') {
 } else {
   for (const child of ['como-escolher-espaco-casamento', 'casamento-na-chuva-plano-b'])
     expectContains('conteudos/casar-em-curitiba-guia-completo/index.html', `/conteudos/${child}/`);
+}
+
+// Final — todo link interno em HTML publicado aponta para um arquivo existente
+for (const { file, html } of allHtml()) {
+  for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
+    const target = m[1];
+    if (target.startsWith('/_next/')) continue;
+    const rel = target.replace(/^\//, '');
+    const ok = rel === '' ? exists('index.html') : exists(rel) && (exists(rel + 'index.html') || !rel.endsWith('/') || exists(rel));
+    const okFile = rel.endsWith('/') ? exists(rel + 'index.html') : exists(rel) || exists(rel + '/index.html');
+    if (!(rel === '' ? ok : okFile)) fail(`link interno quebrado ${target} em out/${file}`);
+  }
 }
 
 if (failures.length) {

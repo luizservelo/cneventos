@@ -3,7 +3,8 @@ import { getAllPosts } from './posts';
 
 /**
  * Materiais para imprimir / salvar em PDF (páginas HTML com CSS de impressão).
- * Um material só é publicado quando ele E o artigo relacionado não são rascunho.
+ * O material é publicado quando o artigo relacionado é publicado. Use `draft: true`
+ * no material só para escondê-lo mesmo com o artigo publicado.
  */
 export type Material = {
   slug: string;
@@ -73,7 +74,8 @@ const MATERIALS: Material[] = [
     title: 'Checklist de casamento em 12 meses',
     description: 'Mês a mês, do primeiro passo ao dia seguinte da festa — para imprimir e ir riscando.',
     relatedPost: 'checklist-casamento-12-meses',
-    draft: true,
+    // Sem `draft` próprio: o material segue o estado do artigo (um interruptor só).
+    draft: false,
     sections: [
       {
         heading: '12 meses antes',

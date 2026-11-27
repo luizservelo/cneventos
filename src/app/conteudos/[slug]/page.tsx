@@ -9,6 +9,7 @@ import { ArticleFaq } from '@/components/ArticleFaq';
 import { StageCta } from '@/components/StageCta';
 import { articleSchema, breadcrumbSchema, faqSchema, pageMeta } from '@/lib/seo';
 import { formatDate, getAllPosts, getPillarChildren, getPost, getRelatedPosts } from '@/lib/posts';
+import { unlinkUnpublished } from '@/lib/unpublished-links';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -123,7 +124,7 @@ export default async function PostPage({ params }: Params) {
               </p>
             )}
 
-            <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+            <div className="prose" dangerouslySetInnerHTML={{ __html: unlinkUnpublished(post.html) }} />
 
             {children.length > 0 && (
               <nav className="pillar-children" aria-label="Neste guia">
