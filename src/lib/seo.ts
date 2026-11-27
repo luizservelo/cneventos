@@ -139,7 +139,7 @@ export function articleSchema(post: {
       name: site.name,
       logo: { '@type': 'ImageObject', url: absoluteUrl('/images/logo-cn.png') },
     },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(`/blog/${post.slug}/`) },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(`/conteudos/${post.slug}/`) },
     inLanguage: 'pt-BR',
   };
 }

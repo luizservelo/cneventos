@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     ...pageMeta({
       title: post.title,
       description: post.description,
-      path: `/blog/${post.slug}/`,
+      path: `/conteudos/${post.slug}/`,
       image: post.cover,
       keywords: post.keywords,
       type: 'article',
@@ -46,8 +46,8 @@ export default async function PostPage({ params }: Params) {
           articleSchema(post),
           breadcrumbSchema([
             { name: 'Início', path: '/' },
-            { name: 'Blog', path: '/blog/' },
-            { name: post.title, path: `/blog/${post.slug}/` },
+            { name: 'Conteúdos', path: '/conteudos/' },
+            { name: post.title, path: `/conteudos/${post.slug}/` },
           ]),
         ]}
       />
@@ -74,7 +74,7 @@ export default async function PostPage({ params }: Params) {
             <nav className="breadcrumb" aria-label="Você está em">
               <Link href="/">Início</Link>
               <span>/</span>
-              <Link href="/blog/">Blog</Link>
+              <Link href="/conteudos/">Conteúdos</Link>
             </nav>
           </Reveal>
         </div>
@@ -141,7 +141,7 @@ export default async function PostPage({ params }: Params) {
             <div className="post-grid" style={{ marginTop: 'clamp(32px,5vh,52px)' }}>
               {related.map((p, i) => (
                 <Reveal key={p.slug} delay={0.1 + i * 0.08}>
-                  <Link href={`/blog/${p.slug}/`} className="post-card">
+                  <Link href={`/conteudos/${p.slug}/`} className="post-card">
                     <div className="post-card__media">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={p.cover} alt={p.coverAlt} loading="lazy" width={800} height={500} />

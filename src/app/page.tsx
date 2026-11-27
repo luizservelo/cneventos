@@ -222,7 +222,7 @@ export default function HomePage() {
           <div className="shell">
             <div className="center">
               <Reveal>
-                <span className="eyebrow eyebrow--center">Do blog</span>
+                <span className="eyebrow eyebrow--center">Conteúdos</span>
               </Reveal>
               <Reveal delay={0.08}>
                 <h2 className="title">
@@ -235,7 +235,7 @@ export default function HomePage() {
             <div className="post-grid" style={{ marginTop: 'clamp(36px,5vh,56px)' }}>
               {posts.map((p, i) => (
                 <Reveal key={p.slug} delay={0.12 + i * 0.08}>
-                  <Link href={`/blog/${p.slug}/`} className="post-card">
+                  <Link href={`/conteudos/${p.slug}/`} className="post-card">
                     <div className="post-card__media">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={p.cover} alt={p.coverAlt} loading="lazy" width={800} height={500} />
@@ -258,7 +258,7 @@ export default function HomePage() {
             <div className="center">
               <Reveal delay={0.3}>
                 <div className="btn-row">
-                  <Link href="/blog/" className="btn">
+                  <Link href="/conteudos/" className="btn">
                     Ver todos os artigos
                   </Link>
                 </div>

@@ -11,7 +11,7 @@ const links = [
   { href: '/', label: 'Início' },
   { href: '/sobre/', label: 'Sobre' },
   { href: '/servicos/', label: 'Serviços' },
-  { href: '/blog/', label: 'Blog' },
+  { href: '/conteudos/', label: 'Conteúdos' },
   { href: '/contato/', label: 'Contato' },
 ];
 

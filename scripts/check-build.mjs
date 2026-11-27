@@ -104,6 +104,30 @@ if (MODE === 'prod') {
   }
 }
 
+// Task 2 — hub, tipos, redirects, links
+const POSTS = posts();
+const published = POSTS.filter((p) => MODE === 'preview' || !p.draft);
+for (const { file, html } of allHtml()) {
+  if (html.includes('href="/blog')) fail(`link antigo href="/blog em out/${file}`);
+}
+expectNoFile('blog');
+for (const label of ['Inspiração', 'Planejamento', 'Decisão']) expectContains('conteudos/index.html', label);
+for (const t of new Set(published.map((p) => p.eventType || 'geral'))) expectFile(`conteudos/tipo/${t}/index.html`);
+expectContains('sitemap.xml', '/conteudos/');
+expectNotContains('sitemap.xml', '/blog/');
+{
+  const raw = readRoot('vercel.json');
+  if (!raw) fail('vercel.json ausente');
+  else {
+    const v = JSON.parse(raw);
+    const r = v.redirects || [];
+    const has = (s, d) => r.some((x) => x.source === s && x.destination === d && x.permanent === true);
+    if (!has('/blog', '/conteudos/')) fail('vercel.json: falta redirect /blog → /conteudos/');
+    if (!has('/blog/:slug*', '/conteudos/:slug*')) fail('vercel.json: falta redirect /blog/:slug* → /conteudos/:slug*');
+  }
+}
+if (!/href="\/conteudos\/"[^>]*>Conteúdos</.test(readOut('index.html') || '')) fail('header sem link Conteúdos → /conteudos/');
+
 if (failures.length) {
   console.error(`check-build (${MODE}): ${failures.length} falha(s)`);
   for (const f of failures) console.error(`  ✗ ${f}`);
