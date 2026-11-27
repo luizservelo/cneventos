@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+/**
+ * Verificação do build estático (não há framework de testes no projeto).
+ * Roda contra `out/` depois de `npm run build` (prod) ou `npm run build:preview` (preview).
+ *
+ *   npm run build && npm run check
+ *   npm run build:preview && CHECK_MODE=preview npm run check
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const OUT = path.join(ROOT, 'out');
+const MODE = process.env.CHECK_MODE === 'preview' ? 'preview' : 'prod';
+const failures = [];
+
+function fail(msg) {
+  failures.push(msg);
+}
+function exists(p) {
+  return fs.existsSync(path.join(OUT, p));
+}
+function readOut(p) {
+  const full = path.join(OUT, p);
+  return fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : null;
+}
+function readRoot(p) {
+  const full = path.join(ROOT, p);
+  return fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : null;
+}
+function walk(dir, ext, acc = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full, ext, acc);
+    else if (full.endsWith(ext)) acc.push(full);
+  }
+  return acc;
+}
+function allHtml() {
+  return walk(OUT, '.html').map((f) => ({ file: path.relative(OUT, f), html: fs.readFileSync(f, 'utf8') }));
+}
+function expectFile(p) {
+  if (!exists(p)) fail(`ausente: out/${p}`);
+}
+function expectNoFile(p) {
+  if (exists(p)) fail(`não deveria existir: out/${p}`);
+}
+function expectContains(p, needle) {
+  const c = readOut(p);
+  if (c === null) return fail(`ausente: out/${p}`);
+  if (!c.includes(needle)) fail(`out/${p} não contém ${JSON.stringify(needle)}`);
+}
+function expectNotContains(p, needle) {
+  const c = readOut(p);
+  if (c !== null && c.includes(needle)) fail(`out/${p} não deveria conter ${JSON.stringify(needle)}`);
+}
+
+/** Lê frontmatter simples dos posts direto dos .md (sem dependências). */
+function posts() {
+  const dir = path.join(ROOT, 'content', 'conteudos');
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => {
+      const raw = fs.readFileSync(path.join(dir, f), 'utf8');
+      const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+      const fm = m ? m[1] : '';
+      const body = m ? m[2] : raw;
+      const field = (k) => (fm.match(new RegExp(`^${k}:\\s*'?([^'\\n]*)'?`, 'm')) || [])[1];
+      return {
+        slug: f.replace(/\.md$/, ''),
+        draft: field('draft') === 'true',
+        stage: field('stage'),
+        eventType: field('eventType'),
+        isPillar: field('isPillar') === 'true',
+        pillar: field('pillar'),
+        hasTldr: /^tldr:/m.test(fm),
+        hasFaq: /^faq:/m.test(fm),
+        words: body.split(/\s+/).filter(Boolean).length,
+      };
+    });
+}
+
+if (!fs.existsSync(OUT)) {
+  console.error('check-build: out/ não existe — rode o build antes.');
+  process.exit(1);
+}
+
+const EXISTING = [
+  'casar-em-curitiba-guia-completo',
+  'cerimonial-assessoria-parcial-ou-completa',
+  'cronograma-de-casamento-modelo-hora-a-hora',
+  'imprevistos-que-atrasam-o-casamento',
+  'roteiro-festa-de-15-anos',
+];
+
+// Task 1 — modelo de conteúdo e rascunhos
+for (const slug of EXISTING) expectFile(`conteudos/${slug}/index.html`);
+if (MODE === 'prod') {
+  for (const { file, html } of allHtml()) {
+    if (html.includes('[CAMILLI:')) fail(`prod: marcador [CAMILLI: vazou em out/${file}`);
+    if (html.includes('todo-camilli')) fail(`prod: classe todo-camilli vazou em out/${file}`);
+  }
+}
+
+if (failures.length) {
+  console.error(`check-build (${MODE}): ${failures.length} falha(s)`);
+  for (const f of failures) console.error(`  ✗ ${f}`);
+  process.exit(1);
+}
+console.log(`check-build (${MODE}): OK`);

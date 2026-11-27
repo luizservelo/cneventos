@@ -4,8 +4,12 @@ import matter from 'gray-matter';
 import { remark } from 'remark';
 import gfm from 'remark-gfm';
 import html from 'remark-html';
+import { includeDrafts } from './drafts';
+import { isEventType, isStage, type EventType, type Stage } from './taxonomy';
 
-const POSTS_DIR = path.join(process.cwd(), 'content', 'blog');
+const POSTS_DIR = path.join(process.cwd(), 'content', 'conteudos');
+
+export type FaqItem = { q: string; a: string };
 
 export type PostMeta = {
   slug: string;
@@ -20,6 +24,13 @@ export type PostMeta = {
   author: string;
   readingTime: number;
   featured?: boolean;
+  stage: Stage;
+  eventType: EventType;
+  pillar?: string;
+  isPillar: boolean;
+  tldr?: string;
+  faq: FaqItem[];
+  draft: boolean;
 };
 
 export type Post = PostMeta & { html: string };
@@ -34,6 +45,11 @@ function parse(file: string) {
   const { data, content } = matter(raw);
   const words = content.split(/\s+/).length;
 
+  const stage = data.stage ?? 'planejamento';
+  const eventType = data.eventType ?? 'geral';
+  if (!isStage(stage)) throw new Error(`${file}: stage inválido "${stage}"`);
+  if (!isEventType(eventType)) throw new Error(`${file}: eventType inválido "${eventType}"`);
+
   const meta: PostMeta = {
     slug: file.replace(/\.md$/, ''),
     title: data.title,
@@ -47,15 +63,34 @@ function parse(file: string) {
     author: data.author ?? 'Camilli — CN Assessoria',
     readingTime: Math.max(2, Math.round(words / 200)),
     featured: data.featured ?? false,
+    stage,
+    eventType,
+    pillar: data.pillar ?? undefined,
+    isPillar: data.isPillar === true,
+    tldr: data.tldr ?? undefined,
+    faq: Array.isArray(data.faq) ? data.faq : [],
+    draft: data.draft === true,
   };
 
   return { meta, content };
 }
 
-export function getAllPosts(): PostMeta[] {
+export function getAllPosts(opts: { includeDrafts?: boolean } = {}): PostMeta[] {
+  const withDrafts = opts.includeDrafts ?? includeDrafts();
   return readFiles()
     .map((f) => parse(f).meta)
+    .filter((p) => withDrafts || !p.draft)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+/** Sempre sem rascunhos — use em sitemap e llms.txt. */
+export function getPublishedPosts(): PostMeta[] {
+  return getAllPosts({ includeDrafts: false });
+}
+
+/** Destaca marcadores de revisão `[CAMILLI: ...]` no HTML de rascunho. */
+function highlightMarkers(htmlStr: string) {
+  return htmlStr.replace(/\[CAMILLI:[^\]]*\]/g, (m) => `<mark class="todo-camilli">${m}</mark>`);
 }
 
 export async function getPost(slug: string): Promise<Post | null> {
@@ -63,15 +98,27 @@ export async function getPost(slug: string): Promise<Post | null> {
   if (!readFiles().includes(file)) return null;
 
   const { meta, content } = parse(file);
-  const processed = await remark().use(gfm).use(html, { sanitize: false }).process(content);
+  if (meta.draft && !includeDrafts()) return null;
 
-  return { ...meta, html: processed.toString() };
+  const processed = await remark().use(gfm).use(html, { sanitize: false }).process(content);
+  let out = processed.toString();
+  if (includeDrafts()) out = highlightMarkers(out);
+
+  return { ...meta, html: out };
 }
 
 export function getRelatedPosts(slug: string, category: string, limit = 3): PostMeta[] {
   const all = getAllPosts().filter((p) => p.slug !== slug);
   const sameCategory = all.filter((p) => p.category === category);
   return [...sameCategory, ...all.filter((p) => p.category !== category)].slice(0, limit);
+}
+
+export function getPillarChildren(pillarSlug: string): PostMeta[] {
+  return getAllPosts().filter((p) => p.pillar === pillarSlug);
+}
+
+export function getPostsByEventType(t: EventType): PostMeta[] {
+  return getAllPosts().filter((p) => p.eventType === t);
 }
 
 export function formatDate(iso: string) {
