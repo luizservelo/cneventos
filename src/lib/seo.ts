@@ -165,3 +165,22 @@ export function articleSchema(post: {
     inLanguage: 'pt-BR',
   };
 }
+
+export function definedTermSetSchema(terms: { slug: string; term: string; definition: string }[]) {
+  const url = absoluteUrl('/conteudos/glossario/');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    '@id': `${url}#glossario`,
+    name: `Glossário de eventos — ${site.name}`,
+    url,
+    inLanguage: 'pt-BR',
+    hasDefinedTerm: terms.map((t) => ({
+      '@type': 'DefinedTerm',
+      name: t.term,
+      description: t.definition,
+      url: `${url}#${t.slug}`,
+      inDefinedTermSet: `${url}#glossario`,
+    })),
+  };
+}

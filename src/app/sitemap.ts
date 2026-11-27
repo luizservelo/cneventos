@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl('/sobre/'), lastModified, changeFrequency: 'yearly', priority: 0.7 },
     { url: absoluteUrl('/contato/'), lastModified, changeFrequency: 'yearly', priority: 0.8 },
     { url: absoluteUrl('/conteudos/'), lastModified, changeFrequency: 'weekly', priority: 0.8 },
+    { url: absoluteUrl('/conteudos/glossario/'), lastModified, changeFrequency: 'monthly', priority: 0.7 },
   ];
 
   const typePages: MetadataRoute.Sitemap = EVENT_TYPES.filter((t) => posts.some((p) => p.eventType === t.slug)).map(

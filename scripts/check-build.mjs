@@ -153,6 +153,12 @@ for (const d of POSTS.filter((p) => p.draft)) {
   }
 }
 
+// Task 4 — glossário
+expectContains('conteudos/glossario/index.html', '"@type":"DefinedTermSet"');
+for (const id of ['cerimonial', 'assessoria-parcial', 'assessoria-completa', 'plano-b', 'cronograma', 'visita-tecnica'])
+  expectContains('conteudos/glossario/index.html', `id="${id}"`);
+expectContains('sitemap.xml', '/conteudos/glossario/');
+
 if (failures.length) {
   console.error(`check-build (${MODE}): ${failures.length} falha(s)`);
   for (const f of failures) console.error(`  ✗ ${f}`);
