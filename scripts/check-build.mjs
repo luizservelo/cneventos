@@ -177,6 +177,34 @@ expectContains('seja-parceiro/index.html', 'Iluminação / Estrutura');
 expectContains('index.html', 'href="/seja-parceiro/"');
 expectContains('sitemap.xml', '/seja-parceiro/');
 
+// Task 7 — llms.txt, robots, WebSite
+{
+  const llms = readOut('llms.txt');
+  if (!llms) fail('ausente: out/llms.txt');
+  else {
+    if (!llms.startsWith('# CN Assessoria de Eventos')) fail('llms.txt não começa com "# CN Assessoria de Eventos"');
+    if (!/^> /m.test(llms)) fail('llms.txt sem resumo em blockquote');
+    for (const h of ['## Serviços', '## Onde atendemos', '## Conteúdos', '## Contato'])
+      if (!llms.includes(h)) fail(`llms.txt sem seção ${h}`);
+    const base = (readOut('sitemap.xml') || '').match(/<loc>(https?:\/\/[^/<]+)/)?.[1] || '';
+    for (const pth of ['/servicos/', '/sobre/', '/conteudos/glossario/'])
+      if (!llms.includes(base + pth)) fail(`llms.txt sem ${base + pth}`);
+    for (const c of (readRoot('src/lib/cities.ts') || '').matchAll(/slug: '([^']+)'/g))
+      if (!llms.includes(`/assessoria-de-eventos/${c[1]}/`)) fail(`llms.txt sem cidade ${c[1]}`);
+    for (const p of POSTS) {
+      const has = llms.includes(`/conteudos/${p.slug}/`);
+      if (!p.draft && !has) fail(`llms.txt sem post ${p.slug}`);
+      if (p.draft && has) fail(`llms.txt contém rascunho ${p.slug}`);
+    }
+    if (llms.includes('_fixture-rascunho')) fail('llms.txt contém fixture de rascunho');
+  }
+}
+for (const bot of ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot'])
+  if (!new RegExp(`^User-agent: ${bot}$`, 'im').test(readOut('robots.txt') || '')) fail(`robots.txt sem User-agent: ${bot}`);
+expectContains('robots.txt', 'Sitemap:');
+for (const d of POSTS.filter((p) => p.draft)) expectNotContains('sitemap.xml', `/conteudos/${d.slug}/`);
+expectContains('index.html', '"@type":"WebSite"');
+
 if (failures.length) {
   console.error(`check-build (${MODE}): ${failures.length} falha(s)`);
   for (const f of failures) console.error(`  ✗ ${f}`);

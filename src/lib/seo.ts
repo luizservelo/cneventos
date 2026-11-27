@@ -184,3 +184,15 @@ export function definedTermSetSchema(terms: { slug: string; term: string; defini
     })),
   };
 }
+
+export function websiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    name: site.name,
+    url: site.url,
+    inLanguage: 'pt-BR',
+    publisher: { '@id': `${site.url}/#business` },
+  };
+}

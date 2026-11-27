@@ -5,7 +5,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
 import { JsonLd } from '@/components/JsonLd';
-import { localBusinessSchema } from '@/lib/seo';
+import { localBusinessSchema, websiteSchema } from '@/lib/seo';
 import { absoluteUrl, site } from '@/lib/site';
 
 const playfair = Playfair_Display({
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${playfair.variable} ${parisienne.variable} ${poppins.variable}`}>
       <body>
-        <JsonLd data={localBusinessSchema()} />
+        <JsonLd data={[localBusinessSchema(), websiteSchema()]} />
         <Header />
         <main>{children}</main>
         <Footer />
