@@ -3,6 +3,7 @@ import { absoluteUrl } from '@/lib/site';
 import { cities } from '@/lib/cities';
 import { getPublishedPosts } from '@/lib/posts';
 import { EVENT_TYPES } from '@/lib/taxonomy';
+import { getPublishedMaterials } from '@/lib/materials';
 
 export const dynamic = 'force-static';
 
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl('/contato/'), lastModified, changeFrequency: 'yearly', priority: 0.8 },
     { url: absoluteUrl('/conteudos/'), lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: absoluteUrl('/conteudos/glossario/'), lastModified, changeFrequency: 'monthly', priority: 0.7 },
+    { url: absoluteUrl('/conteudos/materiais/'), lastModified, changeFrequency: 'monthly', priority: 0.6 },
   ];
 
   const typePages: MetadataRoute.Sitemap = EVENT_TYPES.filter((t) => posts.some((p) => p.eventType === t.slug)).map(
@@ -43,5 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: p.isPillar ? 0.8 : 0.7,
   }));
 
-  return [...staticPages, ...typePages, ...cityPages, ...postPages];
+  const materialPages: MetadataRoute.Sitemap = getPublishedMaterials().map((m) => ({
+    url: absoluteUrl(`/conteudos/materiais/${m.slug}/`),
+    lastModified,
+    changeFrequency: 'yearly',
+    priority: 0.6,
+  }));
+
+  return [...staticPages, ...typePages, ...cityPages, ...postPages, ...materialPages];
 }

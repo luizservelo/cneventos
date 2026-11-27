@@ -2408,3 +2408,66 @@ h4 {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ===== Materiais imprimíveis ===== */
+.printable__title {
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.15;
+  margin-top: 16px;
+}
+.printable__section {
+  margin-top: 32px;
+}
+.printable__section h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.checklist li {
+  position: relative;
+  padding: 9px 0 9px 32px;
+  border-bottom: 1px dashed var(--line);
+  line-height: 1.5;
+}
+.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--terra);
+  border-radius: 4px;
+}
+.printable__footer {
+  margin-top: 40px;
+  font-size: 12px;
+  color: var(--terra-dark);
+}
+
+@media print {
+  .header,
+  .footer,
+  .wa-float,
+  .no-print,
+  .cta {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000;
+  }
+  .section {
+    padding: 0 !important;
+  }
+  .printable__section {
+    break-inside: avoid;
+  }
+  .checklist li::before {
+    border-color: #000;
+  }
+}

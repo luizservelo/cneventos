@@ -159,6 +159,17 @@ for (const id of ['cerimonial', 'assessoria-parcial', 'assessoria-completa', 'pl
   expectContains('conteudos/glossario/index.html', `id="${id}"`);
 expectContains('sitemap.xml', '/conteudos/glossario/');
 
+// Task 5 — materiais imprimíveis
+expectFile('conteudos/materiais/index.html');
+expectContains('conteudos/materiais/modelo-cronograma-casamento/index.html', 'Imprimir');
+if (MODE === 'prod') {
+  expectNoFile('conteudos/materiais/checklist-casamento-12-meses');
+  expectNotContains('conteudos/materiais/index.html', 'checklist-casamento-12-meses');
+} else {
+  expectContains('conteudos/materiais/checklist-casamento-12-meses/index.html', '<meta name="robots" content="noindex');
+}
+if (!(readRoot('src/app/globals.css') || '').includes('@media print')) fail('globals.css sem @media print');
+
 if (failures.length) {
   console.error(`check-build (${MODE}): ${failures.length} falha(s)`);
   for (const f of failures) console.error(`  ✗ ${f}`);
