@@ -13,6 +13,7 @@ const links = [
   { href: '/servicos/', label: 'Serviços' },
   { href: '/conteudos/', label: 'Conteúdos' },
   { href: '/contato/', label: 'Contato' },
+  { href: '/seja-parceiro/', label: 'Seja parceiro' },
 ];
 
 export function Header() {

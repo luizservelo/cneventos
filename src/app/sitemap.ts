@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl('/servicos/'), lastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: absoluteUrl('/sobre/'), lastModified, changeFrequency: 'yearly', priority: 0.7 },
     { url: absoluteUrl('/contato/'), lastModified, changeFrequency: 'yearly', priority: 0.8 },
+    { url: absoluteUrl('/seja-parceiro/'), lastModified, changeFrequency: 'yearly', priority: 0.4 },
     { url: absoluteUrl('/conteudos/'), lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: absoluteUrl('/conteudos/glossario/'), lastModified, changeFrequency: 'monthly', priority: 0.7 },
     { url: absoluteUrl('/conteudos/materiais/'), lastModified, changeFrequency: 'monthly', priority: 0.6 },

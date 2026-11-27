@@ -62,6 +62,9 @@ export function Footer() {
               <li>
                 <Link href="/contato/">Contato</Link>
               </li>
+              <li>
+                <Link href="/seja-parceiro/">Seja fornecedor parceiro</Link>
+              </li>
             </ul>
           </div>
 

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "npx serve out",
     "lint": "next lint",
-    "check": "node scripts/check-build.mjs",
+    "check": "node --experimental-strip-types --no-warnings scripts/check-partner.mjs && node scripts/check-build.mjs",
     "build:preview": "INCLUDE_DRAFTS=1 next build"
   },
   "dependencies": {

@@ -170,6 +170,13 @@ if (MODE === 'prod') {
 }
 if (!(readRoot('src/app/globals.css') || '').includes('@media print')) fail('globals.css sem @media print');
 
+// Task 6 — seja parceiro
+expectContains('seja-parceiro/index.html', '<form');
+expectContains('seja-parceiro/index.html', 'Fotografia');
+expectContains('seja-parceiro/index.html', 'Iluminação / Estrutura');
+expectContains('index.html', 'href="/seja-parceiro/"');
+expectContains('sitemap.xml', '/seja-parceiro/');
+
 if (failures.length) {
   console.error(`check-build (${MODE}): ${failures.length} falha(s)`);
   for (const f of failures) console.error(`  ✗ ${f}`);

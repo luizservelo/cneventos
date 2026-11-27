@@ -2471,3 +2471,54 @@ h4 {
     border-color: #000;
   }
 }
+
+/* ===== Seja parceiro ===== */
+.partner-expect {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  line-height: 1.8;
+}
+.partner-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+  margin-top: 20px;
+}
+.partner-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  color: var(--terra-dark);
+}
+.partner-form input,
+.partner-form select,
+.partner-form textarea {
+  font: inherit;
+  font-size: 15px;
+  color: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.partner-form input:focus,
+.partner-form select:focus,
+.partner-form textarea:focus {
+  outline: 2px solid var(--terra);
+  outline-offset: 1px;
+}
+.partner-form__full {
+  grid-column: 1 / -1;
+}
+.partner-form__note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  opacity: 0.8;
+}
+@media (max-width: 640px) {
+  .partner-form {
+    grid-template-columns: 1fr;
+  }
+}
