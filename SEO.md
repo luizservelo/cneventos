@@ -41,7 +41,7 @@ Uma página por praça, com conteúdo único:
 
 Já publicadas: Curitiba · São José dos Pinhais · Pinhais · Colombo · Araucária · Litoral do Paraná · Balneário Camboriú · Destination wedding.
 
-### /blog/ — cauda longa informacional
+### /conteudos/ — cauda longa informacional (antigo /blog/, com redirect 301)
 `cronograma de casamento`, `roteiro festa de 15 anos`, `casar em curitiba`, `o que faz uma assessora de casamento`, etc.
 
 ---
@@ -84,7 +84,18 @@ Assim cada página nasce com prova real. Uma cidade nova a cada evento novo é r
 - [x] **HTML semântico** — um `<h1>` por página, hierarquia de headings, `alt` descritivo em toda imagem
 - [x] **Performance** — site 100% estático, ~142 kB de JS, fontes com `display: swap`, `fetchPriority=high` na imagem do hero, `loading=lazy` no resto
 - [x] **Mobile-first** e `prefers-reduced-motion` respeitado
-- [x] **Links internos** — home → serviços → cidades → blog → contato, todos cruzados
+- [x] **Links internos** — home → serviços → cidades → conteúdos → contato, todos cruzados
+- [x] **Hub /conteudos/** — artigos por estágio (inspiração · planejamento · decisão), páginas por tipo de evento, guia pilar com artigos-satélite, glossário (`DefinedTermSet`) e materiais para imprimir
+- [x] **Redirects 301** `/blog/*` → `/conteudos/*` em `vercel.json`
+- [x] **Seja parceiro** (`/seja-parceiro/`) — formulário de fornecedor que abre o WhatsApp; também serve de sinal de rede de fornecedores
+
+### SEO para IAs (ChatGPT, Claude, Perplexity, Gemini, AI Overviews)
+
+- [x] **`/llms.txt`** gerado no build: quem é a CN, serviços, cidades, conteúdos e contato, no formato llmstxt.org. Rascunhos nunca entram.
+- [x] **robots.txt** com liberação explícita para GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended e CCBot.
+- [x] **Autora identificável** — schema `Person` da Camilli em /sobre/ (`@id …/#camilli`), referenciado pelos artigos e como `founder` do negócio; schema `WebSite`.
+- [x] **Artigo citável** — "Resposta rápida" (`tldr`) no topo, datas de publicação/atualização visíveis, FAQ com schema no fim, tabelas e links internos para glossário, serviços e cidades.
+- **Regra de ouro:** IA cita fato verificável. Nunca publique número, preço ou depoimento que não seja real — rascunhos usam o marcador `[CAMILLI: ...]` até a confirmação.
 
 ---
 
@@ -121,7 +132,7 @@ Nome, telefone e área iguais em: Instagram, Google Business, Casamentos.com.br,
 
 ## 6. Calendário editorial — 10 posts
 
-**5 já publicados** (estão em `content/blog/`):
+**5 já publicados** (estão em `content/conteudos/`):
 
 | # | Post | Palavra-chave | Status |
 | --- | --- | --- | --- |
@@ -131,15 +142,15 @@ Nome, telefone e área iguais em: Instagram, Google Business, Casamentos.com.br,
 | 4 | Festa de 15 anos: roteiro da entrada à pista | `roteiro festa de 15 anos` | ✅ publicado |
 | 5 | 7 imprevistos que atrasam o casamento | `imprevistos casamento` | ✅ publicado |
 
-**5 próximos** (briefs prontos para escrever):
+**5 próximos** — escritos como rascunho (`draft: true`), aguardando revisão da Camilli no link de preview (ver README):
 
 | # | Post | Palavra-chave | Ângulo |
 | --- | --- | --- | --- |
-| 6 | **Quanto custa uma assessoria de casamento em 2026?** | `quanto custa assessoria de casamento` | Faixas reais por formato, o que faz o preço subir, por que orçamento fechado sem briefing é armadilha. Post de maior intenção comercial da lista. |
-| 7 | **Checklist de casamento em 12 meses** | `checklist casamento 12 meses` | Mês a mês, do 12º ao dia seguinte. Oferecer PDF em troca do WhatsApp → captura de lead. |
-| 8 | **Como escolher o espaço do casamento: 15 perguntas antes de assinar** | `espaço para casamento curitiba` | Perguntas que ninguém faz na visita: energia, hora extra, desmonte, taxa de rolha, plano de chuva. Linka para as páginas de cidade. |
-| 9 | **Casamento na chuva: plano B que não estraga a festa** | `casamento na chuva plano b` | Sazonal — publicar em setembro. Tema de altíssima ansiedade e pouca concorrência boa. |
-| 10 | **Destination wedding saindo de Curitiba: litoral, serra ou fora do estado** | `destination wedding curitiba` | Ticket alto, concorrência baixa. Sustenta toda a estratégia de expansão geográfica da Fase 3. |
+| 6 | **Quanto custa uma assessoria de casamento em 2026?** | `quanto custa assessoria de casamento` | 📝 rascunho — faixas de preço como `[CAMILLI: ...]`. Post de maior intenção comercial da lista. |
+| 7 | **Checklist de casamento em 12 meses** | `checklist casamento 12 meses` | 📝 rascunho — mês a mês, com versão para imprimir em /conteudos/materiais/ (download livre, sem cadastro). |
+| 8 | **Como escolher o espaço do casamento: 15 perguntas antes de assinar** | `espaço para casamento curitiba` | 📝 rascunho — satélite do guia pilar Curitiba. Linka para as páginas de cidade. |
+| 9 | **Casamento na chuva: plano B que não estraga a festa** | `casamento na chuva plano b` | 📝 rascunho — satélite do guia pilar Curitiba. Sazonal: publicar até setembro. |
+| 10 | **Destination wedding saindo de Curitiba: litoral, serra ou fora do estado** | `destination wedding curitiba` | 📝 rascunho — estágio inspiração. Sustenta a estratégia de expansão geográfica da Fase 3. |
 
 **Extras para quando o ritmo permitir:** "O que faz uma assessora no dia do casamento (minuto a minuto)", "Casamento civil em Curitiba: documentos e prazos", "Confraternização de empresa: o que muda em evento corporativo".
 
@@ -155,12 +166,13 @@ Nome, telefone e área iguais em: Instagram, Google Business, Casamentos.com.br,
 
 ---
 
-## 7. Como publicar um post novo
+## 7. Como publicar um artigo novo
 
-1. Criar `content/blog/slug-do-post.md`.
-2. Preencher o frontmatter (copie de um post existente): `title`, `description` (até 155 caracteres), `date`, `category`, `keywords`, `cover`, `coverAlt`, `author`.
-3. Escrever em Markdown normal (`##` para seções, `>` para citações, tabelas suportadas).
-4. `npm run build` → a pasta `out/` já sai com o post, o sitemap atualizado e o JSON-LD.
+1. Criar `content/conteudos/slug-do-artigo.md`.
+2. Preencher o frontmatter (copie de um artigo existente). Além dos campos básicos, defina `stage`, `eventType`, `tldr` e `faq` — a tabela completa está no README.
+3. Primeiros 2 parágrafos respondem a pergunta do título. Tabelas e listas onde houver comparação. Links para glossário, serviços e cidade.
+4. Para revisão antes de publicar: `draft: true` + link de preview da Vercel (README → "Revisão de rascunhos").
+5. `npm run build && npm run check` → `out/` sai com o artigo, sitemap, `llms.txt` e JSON-LD atualizados.
 
 Sem banco de dados, sem painel, sem custo mensal de servidor.
 
