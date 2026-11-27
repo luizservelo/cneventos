@@ -11,6 +11,18 @@ keywords:
 cover: '/images/equipe.jpg'
 coverAlt: 'Equipe da CN Assessoria uniformizada diante da decoração floral do evento'
 author: 'Camilli — CN Assessoria'
+stage: 'decisao'
+eventType: 'casamento'
+tldr: 'Os sete imprevistos que mais atrasam casamentos são: make atrasado, problema no vestido, chuva na cerimônia externa, fornecedor atrasado, falha de som, confusão nas mesas e homenagens longas. Todos têm solução simples quando previstos antes: hora-limite de retoque, kit de emergência, plano B com horário de decisão, confirmação na véspera, teste de som completo, mapa de mesas impresso e tempo de fala combinado.'
+faq:
+  - q: 'O que mais atrasa um casamento?'
+    a: 'O atraso no cabelo e maquiagem, que empurra a cerimônia, o jantar e a abertura da pista. A prevenção é definir uma hora-limite de retoque e 30 minutos de folga entre noiva pronta e noiva sai.'
+  - q: 'O que levar em um kit de emergência para o casamento?'
+    a: 'Agulha, linha branca, alfinete de segurança, fita dupla face, tira-manchas de lenço e um alicate.'
+  - q: 'Como evitar que um fornecedor atrase?'
+    a: 'Confirmação por escrito na véspera, telefone de cada um no cronograma e horário de chegada com margem: quem precisa estar pronto às 18h é chamado para as 17h.'
+  - q: 'Quando fazer o teste de som?'
+    a: 'Com uma hora de antecedência, completo e com a trilha real, em equipamento profissional e com pilhas reservas.'
 ---
 
 Não existe casamento sem imprevisto. Existe casamento onde o imprevisto foi resolvido antes de chegar aos noivos — e casamento onde ele virou história de terror na família.

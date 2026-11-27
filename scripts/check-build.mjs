@@ -205,6 +205,36 @@ expectContains('robots.txt', 'Sitemap:');
 for (const d of POSTS.filter((p) => p.draft)) expectNotContains('sitemap.xml', `/conteudos/${d.slug}/`);
 expectContains('index.html', '"@type":"WebSite"');
 
+// Task 8 — posts existentes + rascunhos novos
+const NEW_DRAFTS = [
+  'quanto-custa-assessoria-de-casamento',
+  'checklist-casamento-12-meses',
+  'como-escolher-espaco-casamento',
+  'casamento-na-chuva-plano-b',
+  'destination-wedding-saindo-de-curitiba',
+];
+if (readRoot('content/conteudos/_fixture-rascunho.md') !== null) fail('fixture _fixture-rascunho.md ainda existe');
+for (const slug of EXISTING) {
+  const p = POSTS.find((x) => x.slug === slug);
+  if (!p?.hasTldr || !p?.hasFaq) fail(`post existente ${slug} sem tldr/faq`);
+  if (!p?.stage || !p?.eventType) fail(`post existente ${slug} sem stage/eventType`);
+}
+for (const slug of NEW_DRAFTS) {
+  const p = POSTS.find((x) => x.slug === slug);
+  if (!p) { fail(`artigo novo ausente: ${slug}`); continue; }
+  if (!p.draft) fail(`artigo novo ${slug} deveria ser draft: true`);
+  if (p.words < 1200) fail(`artigo novo ${slug} tem ${p.words} palavras (< 1200)`);
+  if (!p.hasTldr || !p.hasFaq) fail(`artigo novo ${slug} sem tldr/faq`);
+}
+if (MODE === 'prod') {
+  const draftSlugs = POSTS.filter((p) => p.draft).map((p) => p.slug);
+  for (const { file, html } of allHtml())
+    for (const d of draftSlugs) if (html.includes(`/conteudos/${d}/`)) fail(`prod: link para rascunho ${d} em out/${file}`);
+} else {
+  for (const child of ['como-escolher-espaco-casamento', 'casamento-na-chuva-plano-b'])
+    expectContains('conteudos/casar-em-curitiba-guia-completo/index.html', `/conteudos/${child}/`);
+}
+
 if (failures.length) {
   console.error(`check-build (${MODE}): ${failures.length} falha(s)`);
   for (const f of failures) console.error(`  ✗ ${f}`);

@@ -11,6 +11,18 @@ keywords:
 cover: '/images/quem-sou-eu.jpg'
 coverAlt: 'Cerimonialista ao lado da noiva durante o casamento'
 author: 'Camilli — CN Assessoria'
+stage: 'decisao'
+eventType: 'casamento'
+tldr: 'Cerimonial do dia é para quem já contratou todos os fornecedores e precisa de coordenação no dia (contrate com 60 a 90 dias). Assessoria parcial é para quem já começou e travou (4 a 6 meses). Assessoria completa cobre o projeto inteiro, do conceito ao evento (10 a 12 meses).'
+faq:
+  - q: 'Qual a diferença entre cerimonial e assessoria?'
+    a: 'O cerimonial coordena o evento no dia, para quem já tem todos os fornecedores. A assessoria inclui o planejamento antes: indicação e acompanhamento de fornecedores, prazos e cronograma geral, além da coordenação no dia.'
+  - q: 'Com quanta antecedência contratar cada formato?'
+    a: 'Cerimonial do dia: 60 a 90 dias antes. Assessoria parcial: 4 a 6 meses. Assessoria completa: 10 a 12 meses.'
+  - q: 'Como saber qual formato eu preciso?'
+    a: 'Se já fechou os fornecedores principais, cerimonial resolve. Se não tem tempo para negociar e cobrar prazos, parcial ou completa. Faltando menos de três meses, cerimonial; mais de oito meses e nada decidido, completa.'
+  - q: 'Do que depende o valor da assessoria?'
+    a: 'Do formato, número de convidados, cidade e data. Datas de outubro a março e sábados de feriado prolongado costumam custar mais porque a agenda é disputada.'
 ---
 
 "Preciso de cerimonial ou de assessoria?" é a primeira pergunta que chega no meu WhatsApp. E a resposta honesta é: depende de quanto do caminho você quer percorrer sozinha.

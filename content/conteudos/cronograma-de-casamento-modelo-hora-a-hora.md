@@ -12,6 +12,18 @@ cover: '/images/chegada-noiva.jpg'
 coverAlt: 'Assessora ajudando a noiva a descer do carro na chegada ao espaço do casamento'
 author: 'Camilli — CN Assessoria'
 featured: true
+stage: 'planejamento'
+eventType: 'casamento'
+tldr: 'Um cronograma de casamento define quem faz o quê e a que horas, da montagem ao desmonte. Para uma cerimônia às 19h, a montagem começa por volta das 8h e o desmonte fica para depois das 2h. Os erros mais comuns são subestimar o make, os cumprimentos e o deslocamento, e esquecer o horário de desmonte.'
+faq:
+  - q: 'O que deve ter em um cronograma de casamento?'
+    a: 'Horário de cada etapa, responsável por etapa, telefone de todos os fornecedores na mesma folha, plano de chuva com horário-limite da decisão e ponto de encontro e horário de chegada da equipe.'
+  - q: 'Quanto tempo reservar para os cumprimentos?'
+    a: 'Com 120 convidados, cerca de 40 minutos. A alternativa é fazer cumprimentos mesa a mesa durante o jantar.'
+  - q: 'Quanta folga deixar para cabelo e maquiagem?'
+    a: 'Pelo menos 30 minutos de gordura, com uma hora-limite definida para o último retoque.'
+  - q: 'Quem decide sobre o cronograma no dia?'
+    a: 'Uma única pessoa, que não deve ser a noiva, a mãe ou um padrinho. É o papel do cerimonial do dia.'
 ---
 
 Se existe um documento que decide se o casamento vai fluir ou virar corre-corre, é o cronograma. Não é a decoração, não é o buffet: é a folha que diz **quem faz o quê, e a que horas**.

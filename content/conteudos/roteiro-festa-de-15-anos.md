@@ -11,6 +11,18 @@ keywords:
 cover: '/images/debutante.jpg'
 coverAlt: 'Debutante de vestido azul ao lado da cerimonialista na festa de 15 anos'
 author: 'Camilli — CN Assessoria'
+stage: 'planejamento'
+eventType: '15-anos'
+tldr: 'Um roteiro de festa de 15 anos que funciona abre a casa por volta das 19h30, faz a entrada às 20h30, a valsa logo depois, homenagens curtas, jantar, bolo e brinde, e abre a pista antes das 23h. Os erros que mais esvaziam o salão são homenagens longas, pista aberta tarde e corte sem coordenação.'
+faq:
+  - q: 'Qual a ordem dos momentos em uma festa de 15 anos?'
+    a: 'Abertura da casa, entrada da debutante, valsa, homenagens, jantar, bolo e brinde, pista e momentos extras como troca de sapato ou dança com o pai.'
+  - q: 'Quanto tempo deve durar cada homenagem?'
+    a: 'Dois minutos por pessoa, três no máximo, combinados antes com cada um. Vídeos longos devem ser cortados para cerca de três minutos.'
+  - q: 'Até que horas abrir a pista?'
+    a: 'Antes das 23h. Se a parte formal passar disso, os amigos da debutante já cansaram.'
+  - q: 'Precisa de ensaio da entrada?'
+    a: 'Sim. Uma passada no local no dia anterior, com a debutante, quem entra com ela, a corte e a trilha sonora, evita a maior parte dos tropeços.'
 ---
 
 Festa de 15 anos tem uma diferença crucial em relação a casamento: a protagonista tem 15 anos, e a festa é dividida entre a emoção da família e a energia dos amigos dela. Os dois públicos querem coisas diferentes na mesma noite.

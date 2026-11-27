@@ -11,6 +11,19 @@ keywords:
 cover: '/images/abraco.jpg'
 coverAlt: 'Noiva emocionada abraçando a cerimonialista antes da cerimônia'
 author: 'Camilli — CN Assessoria'
+stage: 'planejamento'
+eventType: 'casamento'
+isPillar: true
+tldr: 'Abril e maio são a janela mais estável para casar em Curitiba; de outubro a março há mais área externa, mas agenda disputada e chuva de fim de tarde. Seja qual for a época, o plano B precisa ser um segundo layout completo, com horário-limite de decisão cerca de 4 horas antes da cerimônia, e o cronograma deve somar 15 minutos a qualquer trajeto entre bairros no fim de tarde.'
+faq:
+  - q: 'Qual a melhor época para casar em Curitiba?'
+    a: 'Abril e maio costumam ter clima estável, luz dourada e mais disponibilidade de fornecedores. De outubro a março há dias longos e mais opções de área externa, mas agenda lotada com até 12 meses de antecedência, preço mais alto e chuva de fim de tarde frequente.'
+  - q: 'Como deve ser o plano B de chuva?'
+    a: 'Um segundo layout completo definido na visita técnica: local exato da cerimônia coberta e quantas cadeiras cabem, quem monta e em quanto tempo, caminho coberto até a entrada, uma única pessoa para decidir e horário-limite da decisão, normalmente 4 horas antes da cerimônia.'
+  - q: 'Quanto tempo extra considerar para deslocamento em Curitiba?'
+    a: 'Em sábado à tarde, bairros como Batel, Água Verde e Centro travam. Vale somar 15 minutos a qualquer trajeto entre bairros nesse horário.'
+  - q: 'Com quanta antecedência dar entrada no casamento civil?'
+    a: 'Entre 30 e 90 dias antes, conforme a situação dos noivos. Para o religioso, confirme o calendário de curso de noivos da paróquia antes de fechar a data com o espaço.'
 ---
 
 Casar em Curitiba tem uma vantagem enorme e um risco conhecido. A vantagem: luz bonita, verde por todo lado e espaços de altíssimo nível para todos os bolsos. O risco: o clima muda três vezes entre o make e a valsa.

@@ -74,8 +74,108 @@ const MATERIALS: Material[] = [
     description: 'Mês a mês, do primeiro passo ao dia seguinte da festa — para imprimir e ir riscando.',
     relatedPost: 'checklist-casamento-12-meses',
     draft: true,
-    // Conteúdo final escrito junto com o artigo (Task 8 do plano).
-    sections: [{ heading: '12 meses antes', items: ['Definir orçamento e número de convidados'] }],
+    sections: [
+      {
+        heading: '12 meses antes',
+        items: [
+          'Definir o orçamento total e quem participa dele (casal, famílias)',
+          'Fazer a primeira lista de convidados, mesmo que aproximada',
+          'Escolher o estilo do casamento: dia ou noite, campo ou cidade, grande ou intimista',
+          'Definir a época e duas ou três datas possíveis',
+          'Visitar e reservar o espaço da recepção',
+          'Reservar a igreja ou definir o local da cerimônia',
+          'Decidir se vai contratar assessoria e qual formato',
+        ],
+      },
+      {
+        heading: '11 e 10 meses antes',
+        items: [
+          'Contratar buffet (degustação incluída)',
+          'Contratar fotógrafo e filmagem',
+          'Contratar decoração e flores',
+          'Contratar música: DJ, banda ou músicos da cerimônia',
+          'Definir padrinhos e madrinhas',
+          'Criar uma planilha de controle de pagamentos',
+        ],
+      },
+      {
+        heading: '9 e 8 meses antes',
+        items: [
+          'Escolher e encomendar o vestido (prazo de confecção costuma ser longo)',
+          'Definir o traje do noivo',
+          'Enviar o save the date, principalmente se houver convidados de fora',
+          'Contratar cabelo e maquiagem',
+          'Pesquisar e reservar hospedagem para convidados de outras cidades, se for o caso',
+          'Começar a pensar na lua de mel',
+        ],
+      },
+      {
+        heading: '7 e 6 meses antes',
+        items: [
+          'Contratar doces e bolo',
+          'Definir convites e papelaria',
+          'Escolher lembrancinhas',
+          'Contratar iluminação e estrutura extra, se o espaço não oferecer',
+          'Definir transporte dos noivos (e dos convidados, se necessário)',
+          'Revisar o orçamento: o que já foi gasto e o que ainda falta',
+        ],
+      },
+      {
+        heading: '5 e 4 meses antes',
+        items: [
+          'Verificar os documentos do casamento civil no cartório',
+          'Fazer o curso de noivos, se a paróquia exigir',
+          'Definir o celebrante e conversar sobre o roteiro da cerimônia',
+          'Escolher as músicas da cerimônia',
+          'Contratar as alianças',
+          'Fazer a primeira prova do vestido',
+        ],
+      },
+      {
+        heading: '3 e 2 meses antes',
+        items: [
+          'Enviar os convites oficiais, com prazo de confirmação de presença',
+          'Dar entrada no casamento civil (de 30 a 90 dias antes)',
+          'Montar o primeiro rascunho do cronograma do dia',
+          'Fazer o teste de cabelo e maquiagem',
+          'Definir o cortejo: quem entra, em que ordem',
+          'Agendar a visita técnica com os principais fornecedores',
+          'Definir o plano B para chuva, se houver área externa',
+        ],
+      },
+      {
+        heading: '1 mês antes',
+        items: [
+          'Fechar a lista de presença confirmada',
+          'Montar o mapa de mesas',
+          'Passar o número final para o buffet',
+          'Fazer a última prova do vestido',
+          'Fechar o cronograma final e enviar para todos os fornecedores',
+          'Confirmar pagamentos pendentes e o que precisa ser pago no dia',
+          'Definir quem coordena o dia — e não deve ser você',
+        ],
+      },
+      {
+        heading: 'A semana do casamento',
+        items: [
+          'Confirmar por escrito horário de chegada e local com cada fornecedor',
+          'Fazer o ensaio de cerimônia',
+          'Separar documentos, alianças e pagamentos em um só lugar',
+          'Montar o kit de emergência: agulha, linha, alfinete, fita dupla face, tira-manchas, analgésico',
+          'Entregar lembrancinhas, itens de decoração pessoal e lista de fotos para quem vai cuidar',
+          'Dormir. Sério.',
+        ],
+      },
+      {
+        heading: 'O dia seguinte',
+        items: [
+          'Devolver itens alugados (trajes, decoração)',
+          'Recolher presentes e itens pessoais do espaço',
+          'Quitar o que ficou pendente',
+          'Agradecer fornecedores e, se gostou do trabalho, deixar uma avaliação para eles',
+        ],
+      },
+    ],
   },
 ];
 
