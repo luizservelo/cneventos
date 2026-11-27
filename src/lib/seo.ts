@@ -77,7 +77,7 @@ export function localBusinessSchema() {
       { '@type': 'State', name: 'Paraná' },
       { '@type': 'Country', name: 'Brasil' },
     ],
-    founder: { '@type': 'Person', name: site.owner },
+    founder: { '@id': `${site.url}/#camilli` },
     knowsLanguage: 'pt-BR',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -116,6 +116,21 @@ export function faqSchema(faqs: { q: string; a: string }[]) {
   };
 }
 
+/** A Camilli como autora — referenciada por @id em artigos e no negócio. */
+export function personSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${site.url}/#camilli`,
+    name: site.owner,
+    jobTitle: 'Cerimonialista',
+    worksFor: { '@id': `${site.url}/#business` },
+    url: absoluteUrl('/sobre/'),
+    image: absoluteUrl('/images/quem-sou-eu.jpg'),
+    sameAs: [site.instagram],
+  };
+}
+
 export function articleSchema(post: {
   title: string;
   description: string;
@@ -123,7 +138,7 @@ export function articleSchema(post: {
   date: string;
   updated?: string;
   cover: string;
-  author: string;
+  keywords: string[];
 }) {
   return {
     '@context': 'https://schema.org',
@@ -133,12 +148,19 @@ export function articleSchema(post: {
     image: absoluteUrl(post.cover),
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
-    author: { '@type': 'Person', name: post.author },
+    author: {
+      '@type': 'Person',
+      '@id': `${site.url}/#camilli`,
+      name: site.owner,
+      url: absoluteUrl('/sobre/'),
+    },
     publisher: {
       '@type': 'Organization',
       name: site.name,
       logo: { '@type': 'ImageObject', url: absoluteUrl('/images/logo-cn.png') },
     },
+    keywords: post.keywords.join(', '),
+    isPartOf: { '@id': `${site.url}/#website` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(`/conteudos/${post.slug}/`) },
     inLanguage: 'pt-BR',
   };

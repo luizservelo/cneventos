@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Reveal } from '@/components/Reveal';
 import { CtaSection } from '@/components/CtaSection';
-import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { JsonLd } from '@/components/JsonLd';
-import { articleSchema, breadcrumbSchema, pageMeta } from '@/lib/seo';
-import { formatDate, getAllPosts, getPost, getRelatedPosts } from '@/lib/posts';
+import { PostCard } from '@/components/PostCard';
+import { ArticleFaq } from '@/components/ArticleFaq';
+import { StageCta } from '@/components/StageCta';
+import { articleSchema, breadcrumbSchema, faqSchema, pageMeta } from '@/lib/seo';
+import { formatDate, getAllPosts, getPillarChildren, getPost, getRelatedPosts } from '@/lib/posts';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -28,7 +30,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       keywords: post.keywords,
       type: 'article',
     }),
-    other: { 'article:published_time': post.date },
+    ...(post.draft ? { robots: { index: false, follow: false } } : {}),
+    other: { 'article:published_time': post.date, ...(post.updated ? { 'article:modified_time': post.updated } : {}) },
   };
 }
 
@@ -38,6 +41,8 @@ export default async function PostPage({ params }: Params) {
   if (!post) notFound();
 
   const related = getRelatedPosts(post.slug, post.category);
+  const children = post.isPillar ? getPillarChildren(post.slug) : [];
+  const parent = post.pillar ? getAllPosts().find((p) => p.slug === post.pillar) : undefined;
 
   return (
     <>
@@ -49,8 +54,15 @@ export default async function PostPage({ params }: Params) {
             { name: 'Conteúdos', path: '/conteudos/' },
             { name: post.title, path: `/conteudos/${post.slug}/` },
           ]),
+          ...(post.faq.length ? [faqSchema(post.faq)] : []),
         ]}
       />
+
+      {post.draft && (
+        <div className="draft-banner" role="status">
+          Rascunho — em revisão. Esta página não é indexada e não aparece no site publicado.
+        </div>
+      )}
 
       <header className="pagehead">
         <div className="shell">
@@ -66,8 +78,16 @@ export default async function PostPage({ params }: Params) {
             <p className="lead">{post.description}</p>
           </Reveal>
           <Reveal delay={0.22}>
-            <p style={{ marginTop: 20, fontSize: 11.5, letterSpacing: 2.2, textTransform: 'uppercase', color: 'var(--terra)' }}>
-              {post.author} · {formatDate(post.date)} · {post.readingTime} min de leitura
+            <p className="byline">
+              Por <Link href="/sobre/">Camilli, cerimonialista da CN Assessoria</Link> · Publicado em{' '}
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              {post.updated && (
+                <>
+                  {' '}
+                  · Atualizado em <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                </>
+              )}{' '}
+              · {post.readingTime} min de leitura
             </p>
           </Reveal>
           <Reveal delay={0.28}>
@@ -83,6 +103,13 @@ export default async function PostPage({ params }: Params) {
       <article className="section" style={{ paddingTop: 'clamp(32px,5vh,56px)' }}>
         <div className="shell">
           <div className="article">
+            {post.tldr && (
+              <aside className="tldr" aria-label="Resposta rápida">
+                <strong>Resposta rápida</strong>
+                <p>{post.tldr}</p>
+              </aside>
+            )}
+
             <Reveal direction="zoom">
               <figure className="article__cover">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -90,35 +117,29 @@ export default async function PostPage({ params }: Params) {
               </figure>
             </Reveal>
 
-            <Reveal delay={0.08}>
-              <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
-            </Reveal>
+            {parent && (
+              <p className="pillar-link">
+                Parte do guia: <Link href={`/conteudos/${parent.slug}/`}>{parent.title}</Link>
+              </p>
+            )}
 
-            <Reveal delay={0.1}>
-              <aside
-                style={{
-                  marginTop: 56,
-                  padding: 'clamp(26px,3vw,38px)',
-                  borderRadius: 18,
-                  background: 'var(--cream-deep)',
-                  border: '1px solid var(--line)',
-                  textAlign: 'center',
-                }}
-              >
-                <h2 style={{ fontSize: 'clamp(21px,2.4vw,28px)' }}>
-                  Quer esse cronograma <span className="script">feito pra você?</span>
-                </h2>
-                <p className="lead" style={{ maxWidth: 520, margin: '12px auto 0' }}>
-                  A CN Assessoria monta o roteiro, alinha os fornecedores e coordena o dia inteiro —
-                  para você só precisar viver a festa.
-                </p>
-                <div className="btn-row" style={{ justifyContent: 'center' }}>
-                  <WhatsAppButton message={`Olá, Camilli! Li o artigo "${post.title}" e quero falar sobre o meu evento.`}>
-                    Falar com a Camilli
-                  </WhatsAppButton>
-                </div>
-              </aside>
-            </Reveal>
+            <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+
+            {children.length > 0 && (
+              <nav className="pillar-children" aria-label="Neste guia">
+                <h2>Neste guia</h2>
+                <ul>
+                  {children.map((c) => (
+                    <li key={c.slug}>
+                      <Link href={`/conteudos/${c.slug}/`}>{c.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+
+            <ArticleFaq faq={post.faq} />
+            <StageCta stage={post.stage} postTitle={post.title} />
           </div>
         </div>
       </article>
@@ -141,22 +162,7 @@ export default async function PostPage({ params }: Params) {
             <div className="post-grid" style={{ marginTop: 'clamp(32px,5vh,52px)' }}>
               {related.map((p, i) => (
                 <Reveal key={p.slug} delay={0.1 + i * 0.08}>
-                  <Link href={`/conteudos/${p.slug}/`} className="post-card">
-                    <div className="post-card__media">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.cover} alt={p.coverAlt} loading="lazy" width={800} height={500} />
-                    </div>
-                    <div className="post-card__body">
-                      <div className="post-card__meta">
-                        <span>{p.category}</span>
-                        <i className="dot" />
-                        <span>{p.readingTime} min</span>
-                      </div>
-                      <h3>{p.title}</h3>
-                      <p>{p.description}</p>
-                      <span className="post-card__more">Ler artigo →</span>
-                    </div>
-                  </Link>
+                  <PostCard post={p} />
                 </Reveal>
               ))}
             </div>

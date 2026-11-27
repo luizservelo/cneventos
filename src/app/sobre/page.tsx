@@ -4,7 +4,7 @@ import { Reveal } from '@/components/Reveal';
 import { CtaSection } from '@/components/CtaSection';
 import { Pillars } from '@/components/Sections';
 import { JsonLd } from '@/components/JsonLd';
-import { breadcrumbSchema, pageMeta } from '@/lib/seo';
+import { breadcrumbSchema, pageMeta, personSchema } from '@/lib/seo';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
@@ -20,10 +20,13 @@ export default function SobrePage() {
   return (
     <>
       <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Início', path: '/' },
-          { name: 'Sobre', path: '/sobre/' },
-        ])}
+        data={[
+          personSchema(),
+          breadcrumbSchema([
+            { name: 'Início', path: '/' },
+            { name: 'Sobre', path: '/sobre/' },
+          ]),
+        ]}
       />
 
       <header className="pagehead">

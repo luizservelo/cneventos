@@ -128,6 +128,31 @@ expectNotContains('sitemap.xml', '/blog/');
 }
 if (!/href="\/conteudos\/"[^>]*>Conteúdos</.test(readOut('index.html') || '')) fail('header sem link Conteúdos → /conteudos/');
 
+// Task 3 — template de artigo, autora, rascunho em preview
+expectContains('sobre/index.html', '"@type":"Person"');
+expectContains('sobre/index.html', '#camilli');
+for (const p of published) {
+  const f = `conteudos/${p.slug}/index.html`;
+  expectContains(f, 'href="/sobre/"');
+  const c = readOut(f) || '';
+  if (!c.includes('Publicado em') && !c.includes('Atualizado em')) fail(`${f} sem data visível`);
+  if (p.hasFaq) {
+    expectContains(f, '"@type":"FAQPage"');
+    expectContains(f, 'Perguntas frequentes');
+  }
+  if (p.hasTldr) expectContains(f, 'Resposta rápida');
+}
+for (const d of POSTS.filter((p) => p.draft)) {
+  const f = `conteudos/${d.slug}/index.html`;
+  if (MODE === 'prod') expectNoFile(`conteudos/${d.slug}`);
+  else {
+    expectContains(f, '<meta name="robots" content="noindex');
+    expectContains(f, 'Rascunho — em revisão');
+    if ((readRoot(`content/conteudos/${d.slug}.md`) || '').includes('[CAMILLI:'))
+      expectContains(f, '<mark class="todo-camilli">');
+  }
+}
+
 if (failures.length) {
   console.error(`check-build (${MODE}): ${failures.length} falha(s)`);
   for (const f of failures) console.error(`  ✗ ${f}`);
